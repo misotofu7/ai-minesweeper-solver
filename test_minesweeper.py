@@ -66,3 +66,30 @@ class TestMinesweeper(unittest.TestCase):
         self.assertEqual(self.game.visible_board[0][0], HIDDEN)
         self.assertTrue(self.game.game_over)
         self.assertTrue(self.game.won)
+
+    def test_reset(self):
+        # win the game before reset
+        self.game.reveal(2, 2)
+        self.assertTrue(self.game.won)
+
+        self.game.reset()
+        self.assertFalse(self.game.won)
+        self.assertFalse(self.game.game_over)
+        self.assertEqual(self.game.revealed_safe_count, 0)
+        self.assertEqual(self.game.num_mines, 1)
+
+        # make sure all tiles are hidden again
+        self.assertTrue(all(
+            cell == HIDDEN
+            for row in self.game.visible_board
+            for cell in row
+        ))
+
+        # make sure board has the exact number of mines after reset
+        mine_count = sum(
+            cell == MINE
+            for row in self.game.board
+            for cell in row
+        )
+
+        self.assertEqual(mine_count, self.game.num_mines)

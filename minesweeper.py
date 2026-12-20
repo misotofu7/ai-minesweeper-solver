@@ -10,16 +10,7 @@ class Minesweeper:
         self.rows = rows
         self.cols = cols
         self.num_mines = num_mines
-
-        # partially observable environment --> visible board is what AI sees only
-        self.board = [[0 for _ in range(cols)] for _ in range(rows)]
-        self.visible_board = [[HIDDEN for _ in range(cols)] for _ in range(rows)]
-
-        self.game_over = False
-        self.won = False
-
-        # number of found safe tiles
-        self.revealed_safe_count = 0
+        self.reset()
 
     def place_mines(self):
         num_tiles = self.rows * self.cols
@@ -124,3 +115,17 @@ class Minesweeper:
         if self.revealed_safe_count == safe_tiles:
             self.won = True
             self.game_over = True
+
+    # reset to make next episode in reinforcement learning have fresh environment
+    def reset(self):
+        self.board = [[0 for _ in range(self.cols)] for _ in range(self.rows)]
+        self.visible_board = [[HIDDEN for _ in range(self.cols)] for _ in range(self.rows)]
+        self.game_over = False
+        self.won = False
+        self.revealed_safe_count = 0
+
+        # randomly place mines
+        self.place_mines()
+
+        # calculate neighboring mine counts
+        self.count_neighbors()
