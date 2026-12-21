@@ -10,6 +10,7 @@ class Minesweeper:
         self.rows = rows
         self.cols = cols
         self.num_mines = num_mines
+        self.total_safe_tiles = rows * cols - num_mines
         self.reset()
 
     def place_mines(self):
@@ -110,11 +111,13 @@ class Minesweeper:
                     queue.append((nr, nc))
 
     def check_win(self):
-        safe_tiles = self.rows * self.cols - self.num_mines
-
-        if self.revealed_safe_count == safe_tiles:
+        if self.revealed_safe_count == self.total_safe_tiles:
             self.won = True
             self.game_over = True
+
+    @property
+    def completion_rate(self):
+        return self.revealed_safe_count / self.total_safe_tiles
 
     # reset to make next episode in reinforcement learning have fresh environment
     def reset(self):

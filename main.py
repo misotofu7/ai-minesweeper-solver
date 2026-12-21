@@ -1,4 +1,5 @@
 from minesweeper import Minesweeper
+import benchmark
 
 # testing
 game = Minesweeper(5, 5, 3)
