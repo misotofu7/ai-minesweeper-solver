@@ -1,6 +1,7 @@
 from minesweeper import Minesweeper
 from random_agent import RandomAgent
 import time
+import random
 
 # an episode is one gameplay round
 def play_episode(game, agent):
@@ -25,7 +26,11 @@ def play_episode(game, agent):
     return game.won, moves, game.revealed_safe_count
 
 # run multiple episodes (default parameters)
-def benchmark(agent, num_episodes, rows=5, cols=5, num_mines=3):
+def benchmark(agent, num_episodes, rows=5, cols=5, num_mines=3, seed=None):
+    # if seed is provided, initialize random generator before creating game
+    if seed is not None:
+        random.seed(seed)
+
     # create a single Minesweeper instance
     game = Minesweeper(rows, cols, num_mines)
 
@@ -62,4 +67,7 @@ def benchmark(agent, num_episodes, rows=5, cols=5, num_mines=3):
 # create random agent and run benchmark
 if __name__ == "__main__":
     agent = RandomAgent()
-    benchmark(agent, 10000)
+
+    benchmark(agent, 10000, seed=42)
+    benchmark(agent, 10000, seed=42)
+    benchmark(agent, 10000, seed=123)

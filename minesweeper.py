@@ -1,5 +1,6 @@
 import random
 from collections import deque
+from grid_utils import get_neighbors
 
 # define constants
 MINE = -2
@@ -27,19 +28,6 @@ class Minesweeper:
             # place the mine on the board (-2 represents a mine)
             self.board[row][col] = MINE
 
-    def get_neighbors(self, row, col):
-        for dr in range(-1, 2):
-            for dc in range(-1, 2):
-                neighbor_row = row + dr
-                neighbor_col = col + dc
-
-                if ((dr == 0 and dc == 0)
-                    or not (0 <= neighbor_row < self.rows and 0 <= neighbor_col < self.cols)
-                ):
-                    continue
-
-                yield neighbor_row, neighbor_col
-
     def count_neighbors(self):
         for row in range(self.rows):
             for col in range(self.cols):
@@ -49,7 +37,7 @@ class Minesweeper:
 
                 # check all 8 neighbors (or bounds) and count mines
                 mine_neighbors = 0
-                for nr, nc in self.get_neighbors(row, col):
+                for nr, nc in get_neighbors(row, col, self.rows, self.cols):
                     if self.board[nr][nc] == MINE:
                         mine_neighbors += 1
 
@@ -96,7 +84,7 @@ class Minesweeper:
             row, col = queue.popleft()
 
             # iterate through each of the 8 neighbors
-            for nr, nc in self.get_neighbors(row, col):
+            for nr, nc in get_neighbors(row, col, self.rows, self.cols):
                 if (self.visible_board[nr][nc] != HIDDEN
                     or self.board[nr][nc] == MINE
                 ):

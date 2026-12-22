@@ -1,5 +1,6 @@
 import unittest
 from minesweeper import Minesweeper, MINE, HIDDEN
+from grid_utils import get_neighbors
 
 class TestMinesweeper(unittest.TestCase):
     # runs automatically before every individual test
